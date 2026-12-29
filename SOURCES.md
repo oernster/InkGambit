@@ -20,7 +20,7 @@ light on it are worked out, never photographed. `outlines.txt` holds the six sha
 | `bP.png` | `96ce26ba5090efa27479d6511f27cfdddbca7a2cef3bd51f0f570d4ed51db8d8` |
 | `bQ.png` | `48c7f141b95749562b30ce4a5ee11a3af658b97b6e006734027fd29d8279d7d0` |
 | `bR.png` | `00b75bf590949012f0924c2e2d3296756de857776f10a9f1cd970e63bdc0b3f5` |
-| `outlines.txt` | `99c01a70cdb778c3a817172722a298167e70f08eec5b6294aeaa34fd10fcb995` |
+| `outlines.txt` | `49f3db7c8ed554c660fa436c87a80f9126840901455d56f08daa4e8deadb714b` |
 | `wB.png` | `426aa4ac5608499d813abb03184aad7754c6b55123f93610aba91e3704069edf` |
 | `wK.png` | `31776f89b0cf95e734a1319d377766530df0c58776639100654d950437a888dd` |
 | `wN.png` | `de43001d854098aa4d9ba86228bb526454725d15a749b026570bc5b8a90fc4e9` |
@@ -30,7 +30,7 @@ light on it are worked out, never photographed. `outlines.txt` holds the six sha
 
 In a file's name `w` is White, `b` is Black; K is the king, Q the queen, R the rook, B the bishop, N the knight and P the pawn.
 
-The two other sets, Plain and High contrast, are drawn from those outlines by the app as it runs. The green board, the hatched one
+The two other sets, Plain and Colour, are drawn from those outlines by the app as it runs. The green board, the cyan one
 and the signs are drawn by the app too.
 
 ## The icon

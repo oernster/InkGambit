@@ -48,7 +48,7 @@ likes a quiet game with no sound, no advert and no clock they did not ask for.
 - **Casual or rated.** A rated game allows no help and no pause.
 - **Players** with names written by hand or typed, their results, a local rating for each kind of clock.
 - **Games** all kept, played through move by move. An unfinished one can be deleted; a finished one stays.
-- **Three sets and three boards:** turned wood, plain shapes, black and white alone; walnut and maple, green and cream, hatched. Every set goes
+- **Three sets and three boards:** turned wood, plain shapes, blue and yellow; walnut and maple, green and cream, cyan and white. Every set goes
   with every board.
 - **Notes by hand** on a casual or a finished game.
 - **How to play** in twelve short pages, with every place where the app differs from the Laws.

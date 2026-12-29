@@ -254,13 +254,13 @@ func more() []Sample {
 	if j, ok := undecided.Job(); ok { // a look that found nothing out
 		undecided.Took(j, application.Answer{}, nil)
 	}
-	small := int(application.HighContrast)
+	small := int(application.Colour)
 	return []Sample{
 		{Name: "new-own", Desk: new(append(append(ownTime(), sample.Against(8)...), tap.On(application.SetLate, 1))...)},
 		{Name: "new-alone", Desk: at(without, append(append(taps{tap.On(gamedesk.GoNew, 0)}, ownTime()...), rated)...)},
 		{Name: "new-refused", Desk: new(tap.On(gamedesk.SeatGuest, 1), rated)},
 		{Name: "game-computer", Desk: fresh(indian+" Bb4", append(sample.Against(4), sample.Clocks(fifteen))...).Desk},
-		{Name: "black-near", Desk: at(turned, tap.On(gamedesk.SetLook, small), tap.On(application.SetBoard, int(application.Hatched)))},
+		{Name: "black-near", Desk: at(turned, tap.On(gamedesk.SetLook, small), tap.On(application.SetBoard, int(application.Cyan)))},
 		{Name: "asks", Desk: fresh("e4", tap.On(application.SetAsks, 1)).Desk},
 		{Name: "draw-none", Desk: at(fresh(Long), tap.On(application.ToDraw, 0))},
 		{Name: "casual-paused", Desk: at(fresh(Spanish, sample.Clocks(ten)), tap.On(gamedesk.Pause, 0))},

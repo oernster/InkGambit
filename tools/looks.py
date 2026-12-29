@@ -164,18 +164,14 @@ def simpler(line, off=0.3):
 
 
 def outlines(kind):
-    """what a flat set is drawn from: a wider shape for the pale edge, the shape, what a thin or a thick outline
-    leaves of it and the lines on it"""
+    """what a flat set is drawn from: the shape and the lines on it"""
     mask, _, cuts = shape(kind)
     up = grid()[1]
     within = nd.grey_erosion(mask, size=(13, 13))
     lines = np.clip(cuts * 1.6, 0, 1)
     for v in LEVELS[kind]:
         lines = np.maximum(lines, np.clip(1 - (np.abs(up - v) * N - 2.6), 0, 1) * within)
-    yield "halo", nd.grey_dilation(mask, size=(15, 15))
     yield "shape", mask
-    yield "thin", nd.grey_erosion(mask, size=(15, 15))
-    yield "thick", nd.grey_erosion(mask, size=(19, 19))
     yield "lines", lines
 
 

@@ -177,7 +177,7 @@ type LookView struct {
 var looks = [Looks]struct{ name, what string }{
 	{"Staunton", "Turned pieces in pale and dark wood"},
 	{"Plain", "Flat shapes on green and cream"},
-	{"High contrast", "Black and white alone"},
+	{"Colour", "Blue pieces for Black, yellow for White"},
 }
 
 // EquipmentView is the page of sets and boards.
@@ -192,7 +192,7 @@ func (t *Desk) Equipment() (v EquipmentView) {
 	for i, l := range looks {
 		v.Sets = append(v.Sets, LookView{l.name, l.what, Look(i) == t.Look()})
 	}
-	v.Boards = lined(gamedesk.Choices(int(t.s.Board), "Wood", "Green", "Hatched"), "walnut, maple", "and cream", "black, white")
+	v.Boards = lined(gamedesk.Choices(int(t.s.Board), "Wood", "Green", "Cyan"), "walnut, maple", "and cream", "and white")
 	bare := 0
 	if t.s.Bare {
 		bare = 1

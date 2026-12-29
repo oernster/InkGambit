@@ -73,7 +73,7 @@ type Look int
 const (
 	Staunton Look = iota
 	Plain
-	HighContrast
+	Colour
 	Looks // the number of them
 )
 
@@ -82,7 +82,7 @@ type Board int
 const (
 	Wood Board = iota
 	Green
-	Hatched
+	Cyan
 	Boards // the number of them
 )
 

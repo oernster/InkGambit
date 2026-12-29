@@ -6,6 +6,7 @@ import (
 	"image"
 	"image/color"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"slices"
@@ -124,9 +125,11 @@ func mean(img *image.RGBA, r image.Rectangle) color.RGBA {
 }
 
 // stands is by what contrast a piece stands out from a colour along nine tenths of its edge or more: at each place
-// of the edge the strongest within the width of the line that is drawn there.
+// of the edge the strongest within the line that is drawn there. The widest one, round Black, lies half outside the
+// shape; a pixel more is where the two run into each other.
 func stands(img *image.RGBA, square color.RGBA) float64 {
-	const line, tenth = 4, 10
+	const tenth, half = 10, 2
+	line := int(math.Ceil(haloShare*Full/half)) + 1
 	var edge []float64
 	for y := range Full {
 		for x := range Full {
@@ -166,7 +169,7 @@ func TestTheContrastOfEveryPair(t *testing.T) {
 				}
 			}
 			t.Logf("set %d on board %d: %.2f", set, board, worst)
-			if worst < enough || set == application.HighContrast && board == application.Hatched && worst < strong {
+			if worst < enough || set == application.Colour && board == application.Cyan && worst < strong {
 				t.Errorf("set %d on board %d stands out by %.2f to 1", set, board, worst)
 			}
 		}
@@ -178,7 +181,7 @@ func TestTheOutlines(t *testing.T) {
 	t.Parallel()
 	for i, line := range strings.Split(strings.TrimSpace(outlines), "\n") {
 		words := strings.Fields(line)
-		if len(words) < 5 || !strings.Contains("PNBRQK", words[0]) || !slices.Contains([]string{halo, whole, thin, thick, lines}, words[1]) {
+		if len(words) < 5 || !strings.Contains("PNBRQK", words[0]) || !slices.Contains([]string{whole, lines}, words[1]) {
 			t.Fatalf("line %d is no outline", i+1)
 		}
 		for _, w := range words[2:] {
@@ -189,7 +192,7 @@ func TestTheOutlines(t *testing.T) {
 		}
 	}
 	for _, p := range all() {
-		for _, l := range []string{halo, whole, thin, thick, lines} {
+		for _, l := range []string{whole, lines} {
 			if len(layers()[layerKey{letter(p.Kind()), l}]) == 0 {
 				t.Errorf("%s has no %s", letter(p.Kind()), l)
 			}
@@ -200,7 +203,7 @@ func TestTheOutlines(t *testing.T) {
 // FR-119: a picture that is missing or damaged leaves a set and a board that need none.
 func TestADamagedPicture(t *testing.T) {
 	t.Parallel()
-	want := drawn(pictures(t), application.HighContrast, application.Hatched)
+	want := drawn(pictures(t), application.Colour, application.Cyan)
 	good := fstest.MapFS{}
 	for _, name := range names() {
 		data, err := art.ReadFile("art/" + name)
@@ -223,7 +226,7 @@ func TestADamagedPicture(t *testing.T) {
 			t.Errorf("%s: %v does not name it", name, err)
 		}
 		if got := drawn(a, application.Staunton, application.Wood); !slices.Equal(got.Pix, want.Pix) {
-			t.Errorf("without %s the board is not the high contrast one", name)
+			t.Errorf("without %s the board is not the colour one", name)
 		}
 	}
 }

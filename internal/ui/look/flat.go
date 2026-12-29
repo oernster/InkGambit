@@ -22,13 +22,9 @@ var outlines string
 // outlined is how many units of the outlines a square is wide.
 const outlined = 6400
 
-// The layers of a flat piece: a wider shape for the pale edge round it, the shape, what an outline within leaves of
-// it and the lines on it.
+// The layers of a flat piece: its shape and the lines on it.
 const (
-	halo  = "halo"
 	whole = "shape"
-	thin  = "thin"
-	thick = "thick"
 	lines = "lines"
 )
 
@@ -55,36 +51,59 @@ func unit(s string) float64 {
 	return float64(v) / outlined
 }
 
-// flat is a piece as a flat shape with a pale edge round it: White dark in outline, Black pale in its lines.
+// How wide the line round a flat piece is: a share of its square, never less than so many pixels, so that White still
+// stands out where a whole board is small. Below fine pixels a square is too small for the lines within a piece.
+const (
+	lineShare, lineLeast = 0.034, 2.4
+	haloShare, haloLeast = 0.05, 3
+	fine                 = 70
+	within               = 0.95 // how much of its square a piece takes, so that the line round it fits as well
+)
+
+// flat is a piece as a flat shape: White pale in a strong dark line, Black dark with a pale edge.
 func (a *Art) flat(set application.Look, p gambit.Piece, px int) *image.RGBA {
 	c := canvas.New(a.fonts, px, px)
-	fill, line, inner := shared.White, shared.Black, thick
+	pale, dark, edge, line := shared.Yellow, shared.Blue, shared.White, shared.Black
 	if set == application.Plain {
-		fill, line, inner = theme.Ivory, theme.Umber, thin
+		pale, dark, edge, line = theme.Ivory, theme.Ebony, theme.Ivory, theme.Umber
 	}
+	u := float64(px)
 	put := func(layer string, col color.Color) {
 		c.Shape(col, c.Img.Rect, func(pen canvas.Pen) {
-			for _, of := range layers()[layerKey{letter(p.Kind()), layer}] {
-				at := make([][2]float64, len(of))
-				for i, q := range of {
-					at[i] = [2]float64{q[0] * float64(px), q[1] * float64(px)}
-				}
+			for _, at := range sized(p.Kind(), layer, u) {
 				canvas.PolygonPath(pen, at)
 			}
 		})
 	}
-	put(halo, shared.White)
+	round := func(wide float64, col color.Color) {
+		for _, at := range sized(p.Kind(), whole, u) {
+			c.Polyline(append(at, at[0]), wide, func(int) color.Color { return col })
+		}
+	}
+	inner := line
 	if p.Side() == gambit.White {
-		put(whole, line)
-		put(inner, fill)
-		put(lines, line)
-		return c.Img
+		put(whole, pale)
+		round(max(lineLeast, lineShare*u), line)
+	} else {
+		round(max(haloLeast, haloShare*u), edge)
+		put(whole, dark)
+		inner = edge
 	}
-	dark := shared.Black
-	if set == application.Plain {
-		dark = theme.Ebony
+	if px >= fine {
+		put(lines, inner)
 	}
-	put(whole, dark)
-	put(lines, fill)
 	return c.Img
+}
+
+// sized is a layer of a piece on a square so many pixels wide.
+func sized(k gambit.Kind, layer string, px float64) [][][2]float64 {
+	var out [][][2]float64
+	for _, of := range layers()[layerKey{letter(k), layer}] {
+		at := make([][2]float64, len(of), len(of)+1)
+		for i, q := range of {
+			at[i] = [2]float64{(q[0]*within + (1-within)/2) * px, (q[1]*within + (1-within)/2) * px}
+		}
+		out = append(out, at)
+	}
+	return out
 }

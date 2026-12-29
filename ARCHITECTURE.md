@@ -153,7 +153,7 @@ kept, its name ending in `.unread`; the front page says so.
 | A game | a list of actions, replayed | a stored position | taking back restores the counts and the rights by itself |
 | Claims | counted by the app and shown when they are right | a claim made blind | no wrong claim, so no penalty for one |
 | A drawn seat | this app's own beside the shared one | the shared one alone | a long clock runs into the name in a plate as narrow as this page's |
-| A picture that is missing | the whole set stands in as High contrast | the app stops | a game can go on without wood |
+| A picture that is missing | the Colour set stands in for the whole of it | the app stops | a game can go on without wood |
 | The Staunton set | pictures made by a script | drawn as the app runs | shading wood takes the tablet too long |
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;

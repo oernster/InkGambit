@@ -97,7 +97,8 @@ so such a player is called by their side there.
 ## Looks
 
 **A set that looks like wood, beside two that are plain.** Wood pleases the eye. The panel shows deep shades less clearly than pure
-ones, so there is a flat set and one of black and white alone.
+ones, so there is a flat set and one of pure blue and yellow. Its colours are not those the sides are named after, so the page where a set
+is chosen says which is which.
 
 **An edge round every piece.** A dark piece on a dark square would drown on this panel. A pale rim round dark pieces and a dark one
 round pale pieces keep them apart, at the cost of a little truth to nature.

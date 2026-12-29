@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"image"
 	"image/color"
-	"image/draw"
 	_ "image/jpeg" // the board
 	_ "image/png"  // the pieces
 	"io/fs"
@@ -51,7 +50,7 @@ type Art struct {
 }
 
 // New reads the pictures. Where one cannot be read the error names it and what needs none stands in for all of
-// them: the high contrast set and the hatched board (FR-119).
+// them: the colour set and the cyan board (FR-119).
 func New(f *canvas.Fonts) (*Art, error) { return from(f, art) }
 
 func from(f *canvas.Fonts, files fs.FS) (*Art, error) {
@@ -94,7 +93,7 @@ func letter(k gambit.Kind) string {
 // Piece draws a piece in the middle of r as large as a square of its size, upside down where over says so.
 func (a *Art) Piece(c canvas.Canvas, r image.Rectangle, set application.Look, p gambit.Piece, over bool) {
 	if set == application.Staunton && a.bare {
-		set = application.HighContrast
+		set = application.Colour
 	}
 	px := min(r.Dx(), r.Dy())
 	k := pieceKey{set, p, px, over}
@@ -136,7 +135,7 @@ func (a *Art) Squares(c canvas.Canvas, r image.Rectangle, board application.Boar
 
 func (a *Art) squares(board application.Board, cell int) *image.RGBA {
 	if board == application.Wood && a.bare {
-		board = application.Hatched
+		board = application.Cyan
 	}
 	k := boardKey{board, cell}
 	if img := a.boards[k]; img != nil {
@@ -148,39 +147,22 @@ func (a *Art) squares(board application.Board, cell int) *image.RGBA {
 	case application.Wood:
 		img = canvas.Fit(a.pictures[wooden], size)
 	case application.Green:
-		img = a.checked(size, cell, theme.Cream, canvas.NewWhite(a.fonts, size.X, size.Y).Img, theme.Meadow)
+		img = a.checked(size, cell, theme.Cream, theme.Meadow)
 	default:
-		img = a.checked(size, cell, shared.White, a.hatches(size.X, cell), nil)
+		img = a.checked(size, cell, shared.White, shared.Cyan)
 	}
 	a.boards[k] = img
 	return img
 }
 
-// checked are pale squares and dark ones, which are of a colour, else cut out of a picture.
-func (a *Art) checked(size image.Point, cell int, pale color.Color, dark *image.RGBA, solid color.Color) *image.RGBA {
+// checked are pale squares and dark ones.
+func (a *Art) checked(size image.Point, cell int, pale, dark color.Color) *image.RGBA {
 	c := canvas.New(a.fonts, size.X, size.Y)
 	c.Fill(c.Img.Rect, pale)
 	for s := range gambit.Square(gambit.Squares) {
-		if s.Light() {
-			continue
+		if !s.Light() {
+			c.Fill(square(s, false, cell), dark)
 		}
-		r := square(s, false, cell)
-		if solid != nil {
-			c.Fill(r, solid)
-		} else {
-			draw.Draw(c.Img, r, dark, r.Min, draw.Src)
-		}
-	}
-	return c.Img
-}
-
-// hatches are slanting lines, as close to one another as a square of that size bears.
-func (a *Art) hatches(size, cell int) *image.RGBA {
-	const least, share, thin = 6, 9, 5
-	gap := max(least, cell/share)
-	c := canvas.NewWhite(a.fonts, size, size)
-	for v := -size; v < size; v += gap {
-		c.Line(float64(v), 0, float64(v+size), float64(size), float64(max(1, gap/thin)), shared.Black)
 	}
 	return c.Img
 }

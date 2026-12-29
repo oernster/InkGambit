@@ -687,13 +687,13 @@ never resigns.
 ### 3.8 Sets and boards
 
 **FR-115 Three sets** (Must, phase 1)
-InkGambit shall offer three sets of twelve pieces: Staunton in dark and pale wood drawn as solid pieces, Plain as flat shapes and High contrast in black
-and white alone.
+InkGambit shall offer three sets of twelve pieces: Staunton in dark and pale wood drawn as solid pieces, Plain as flat shapes and Colour in blue
+for Black and yellow for White, each piece of the last two with a strong line or edge round it. That line is never thinner than 2.4 px, however small the board.
 Acceptance: every piece lies within its 190 px square, has the same foot line and is told apart from the other eleven in grey at that size by the user on the
 tablet.
 
 **FR-116 Three boards** (Should, phase 1)
-InkGambit shall offer three boards: walnut and maple, green and cream, white with hatched dark squares.
+InkGambit shall offer three boards: walnut and maple, green and cream, cyan and white.
 Acceptance: h1 is light on each; frames and ornament lie outside the squares.
 
 **FR-117 Seen before chosen** (Should, phase 1)
@@ -703,11 +703,11 @@ Acceptance: `r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4`
 
 **FR-118 Too much alike** (Should, phase 1)
 Each set shall stand out from each board: along the edge of every piece by a contrast of at least 1.5 to 1 against either square.
-Acceptance: a test measures all nine pairs on the pictures. The least are 2.5 for Staunton on wood and 10.8 for High contrast on the hatched board. So every
+Acceptance: a test measures all nine pairs on the pictures. The least are 2.5 for Staunton and for Plain on wood; Colour on the cyan board has 6.8. So every
 pair is offered. Whether 1.5 is enough on the panel is A-3.
 
 **FR-119 A damaged picture** (Should, phase 1)
-If a picture of the Staunton set or of the wooden board cannot be read, then InkGambit shall draw the High contrast set on the hatched board in its
+If a picture of the Staunton set or of the wooden board cannot be read, then InkGambit shall draw the Colour set on the cyan board in its
 place and log it.
 Acceptance: a test with one picture cut short.
 
