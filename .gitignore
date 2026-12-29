@@ -32,3 +32,15 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# What the build makes
+/build/
+
+# Release notes are written on the release page
+NOTES.md
+
+settings.json
+.claude/
+
+# Stockfish for the tablet, which the command packengine packs
+/internal/infrastructure/engine/packed/stockfish.*

@@ -1,0 +1,8 @@
+{
+  "id": "inkgambit",
+  "name": "InkGambit",
+  "description": "Chess on a wooden board: two people or the computer, clocks, kept games and local ratings.",
+  "application": "inkgambit",
+  "qtfb": true,
+  "supportsRotation": true
+}
