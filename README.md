@@ -75,7 +75,7 @@ goes on. If time runs out in such a position, it counts for nobody unless both c
 
 ### The computer
 
-It is Stockfish 19, built into the app unchanged. Levels 3 to 7 use Stockfish's own setting for weaker play. Levels 1 and 2 choose by chance
+It is Stockfish 19, built into the app unchanged. It runs on the tablet itself and judges positions with a trained network that its makers put inside it. Levels 3 to 7 use Stockfish's own setting for weaker play. Levels 1 and 2 choose by chance
 among its better moves. InkGambit's own rules check every move it makes.
 
 It is given 1 second a move at levels 1 to 5, 2 seconds at levels 6 and 7 and 3 seconds at level 8, less when its clock is short. Before that the
